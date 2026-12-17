@@ -91,23 +91,40 @@ import JXPagingView
 import JXSegmentedView
 
 final class MKDemoController: MKGallery {
+    private var openLast: (() -> Void)?
+
+    private func show(_ makePage: @escaping () -> UIViewController) {
+        openLast = { [weak self] in self?.navigationController?.pushViewController(makePage(), animated: true) }
+        navigationItem.rightBarButtonItem?.isEnabled = true
+        openLast?()
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "MKSupport"
+        // 通过同一路径反复打开两类容器，便于比较返回手势。
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "上次浏览", primaryAction: UIAction { [weak self] _ in
+            guard let self, let openLast else { return }
+            openLast()
+        })
+        navigationItem.rightBarButtonItem?.isEnabled = false
         section("吸顶分页  ·  JXPagingView")
         for collection in [false, true] {
             stack.addArrangedSubview(action(collection ? "UICollectionView 分页" : "UIScrollView 分页") { [weak self] in
-                let page = MKPagingController()
-                page.collection = collection
-                self?.navigationController?.pushViewController(page, animated: true)
+                self?.show {
+                    let page = MKPagingController()
+                    page.collection = collection
+                    return page
+                }
             })
         }
         section("图文分段  ·  JXSegmentedView")
         for collection in [false, true] {
             stack.addArrangedSubview(action(collection ? "UICollectionView 分段" : "UIScrollView 分段") { [weak self] in
-                let page = MKSegmentController()
-                page.collection = collection
-                self?.navigationController?.pushViewController(page, animated: true)
+                self?.show {
+                    let page = MKSegmentController()
+                    page.collection = collection
+                    return page
+                }
             })
         }
         status.text = "上下滚动观察吸顶，左右滑动切换列表。回到第一页后，从屏幕左侧向右滑动返回。"

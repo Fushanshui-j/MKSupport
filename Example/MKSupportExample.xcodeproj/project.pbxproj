@@ -9,13 +9,13 @@
 /* Begin PBXBuildFile section */
 		5E306C0B684EF0D7FE26203E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD8D134B518D2CB497ADA549 /* Foundation.framework */; };
 		818005B8BCF2BC485C7525B3 /* MKSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 60804BE76D4F10B3A5D634B2 /* MKSupport */; };
-		C9369C3B1320D18D2F972C33 /* MKSupportExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A214E6EA19BC1E0E915E8A2 /* MKSupportExample.swift */; };
+		C9369C3B1320D18D2F972C33 /* Example.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A214E6EA19BC1E0E915E8A2 /* Example.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		6A214E6EA19BC1E0E915E8A2 /* MKSupportExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MKSupportExample.swift; sourceTree = "<group>"; };
+		6A214E6EA19BC1E0E915E8A2 /* Example.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Example.swift; sourceTree = "<group>"; };
 		7270E08D2531B51528BFDED3 /* MKSupportExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKSupportExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CD8D134B518D2CB497ADA549 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		CD8D134B518D2CB497ADA549 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -60,7 +60,7 @@
 			children = (
 				7A997EE75C0166BC3530BE22 /* Products */,
 				0F975BB5C39300A39EDABAEC /* Frameworks */,
-				6A214E6EA19BC1E0E915E8A2 /* MKSupportExample.swift */,
+				6A214E6EA19BC1E0E915E8A2 /* Example.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -134,7 +134,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C9369C3B1320D18D2F972C33 /* MKSupportExample.swift in Sources */,
+				C9369C3B1320D18D2F972C33 /* Example.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

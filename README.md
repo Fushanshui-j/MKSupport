@@ -2,9 +2,33 @@
 
 为 JXPagingView 和 JXSegmentedView 提供列表联动、手势处理及标题背景。支持 iOS 16+，使用 Swift 6.2 或更高版本的工具链。
 
-## 运行示例
+## 运行完整示例
 
-克隆仓库后，在 Xcode 打开 [MKSupportExample.xcodeproj](Example/MKSupportExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKSupportExample.swift) 中查看完整实现。
+```bash
+git clone https://github.com/Fushanshui-j/MKSupport.git
+open MKSupport/Example/MKSupportExample.xcodeproj
+```
+
+用支持 Swift 6.2 的 Xcode 打开[示例工程](Example/MKSupportExample.xcodeproj)，选择 **MKSupportExample** 和 iOS 16 或更高版本的 iPhone 模拟器，按 **⌘R**。工程直接引用仓库内的组件源码。首次解析第三方依赖时需要联网，真机运行还需选择签名团队。
+
+[查看完整示例源码](Example/Example.swift) · 集成到已有 App 时，只需参考页面和调用逻辑，保留自己项目的 App 入口。
+
+<img src="Docs/Example.jpg" width="280" alt="MKSupport 示例在 iPhone 模拟器中的运行效果">
+
+### 操作步骤与预期结果
+
+首页用两类页面分别演示垂直联动和水平分页。每类页面都能切换底层容器。先进入任意页面再返回，右上角「上次浏览」会启用。点击会以同一容器类型重新创建页面，方便重复比较手势，不会保留上次滚动位置。
+
+| 阅读顺序 | 示例中的类型 | 负责的工作 |
+| --- | --- | --- |
+| 1 | `MKDemoController` | 用工厂创建页面，避免复用已出栈的控制器 |
+| 2 | `MKPagingController` | 搭建头部、吸顶标题和 JXPagingView 列表 |
+| 3 | `MKListController` | 将真实滚动视图和滚动回调交给分页容器 |
+| 4 | `MKSegmentController` | 在不需要吸顶时单独联动分段标题和内容 |
+
+排查时先单独运行「分段」验证水平切换，再运行「分页」验证纵向交接。这样能区分横向手势竞争和子列表未转发滚动事件。
+
+## 分页效果
 
 UIKit 示例提供吸顶分页和图文分段，每种都能选择 UIScrollView 或 UICollectionView。下图为同一列表上滑前后。紫色头部收起，分段标题固定在导航栏下方，子列表继续滚动。
 
@@ -52,7 +76,7 @@ pod 'MKSupport', :git => 'https://github.com/Fushanshui-j/MKSupport.git', :branc
 
 ## 1. MKPagingViewListViewable.swift
 
-[查看扩展源码](Sources/MKSupport/MKPagingViewListViewable.swift) · [查看完整示例](Example/MKSupportExample.swift)
+[查看扩展源码](Sources/MKSupport/MKPagingViewListViewable.swift) · [查看完整示例](Example/Example.swift)
 
 这个文件提供三处衔接。首先，`JXPagingListContainerView` 遵守了 `JXSegmentedViewListContainer`，可以把吸顶分页的列表容器直接交给分段视图。标题与列表必须使用相同的数量和顺序，控制器要强引用数据源。
 
