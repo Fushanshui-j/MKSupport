@@ -1,7 +1,7 @@
 //  Created by Fushanshui
 
 import UIKit
-import MKJXSupport
+import MKSupport
 
 @main
 final class MKAppDelegate: UIResponder, UIApplicationDelegate {
@@ -93,7 +93,7 @@ import JXSegmentedView
 final class MKDemoController: MKGallery {
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "MKJXSupport"
+        title = "MKSupport"
         section("吸顶分页  ·  JXPagingView")
         for collection in [false, true] {
             stack.addArrangedSubview(action(collection ? "UICollectionView 分页" : "UIScrollView 分页") { [weak self] in
@@ -121,7 +121,7 @@ private let titles = ["灵感", "收藏", "最近"]
 final class MKPagingController: UIViewController, @MainActor JXPagingViewDelegate {
     var collection = false
     private let segmented = JXSegmentedView()
-    private let source = MKJXSegmentedTitleBackgroundDataSource()
+    private let source = MKSegmentedTitleBackgroundDataSource()
     private lazy var paging = JXPagingView(delegate: self, listContainerType: collection ? .collectionView : .scrollView)
 
     override func viewDidLoad() {
@@ -170,8 +170,8 @@ final class MKPagingController: UIViewController, @MainActor JXPagingViewDelegat
     }
 
     func scrollViewClassInListContainerView(in pagingView: JXPagingView) -> AnyClass? {
-        if collection { return MKJXPagingListContainerCollectionView.self }
-        return MKJXPagingListContainerScrollView.self
+        if collection { return MKPagingListContainerCollectionView.self }
+        return MKPagingListContainerScrollView.self
     }
 }
 
@@ -179,7 +179,7 @@ final class MKPagingController: UIViewController, @MainActor JXPagingViewDelegat
 final class MKSegmentController: UIViewController, @MainActor JXSegmentedListContainerViewDataSource {
     var collection = false
     private let segmented = JXSegmentedView()
-    private let source = MKJXSegmentedTitleImageBackgroundDataSource()
+    private let source = MKSegmentedTitleImageBackgroundDataSource()
     private lazy var container = JXSegmentedListContainerView(dataSource: self, type: collection ? .collectionView : .scrollView)
 
     override func viewDidLoad() {

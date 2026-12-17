@@ -8,13 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		5E306C0B684EF0D7FE26203E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD8D134B518D2CB497ADA549 /* Foundation.framework */; };
-		818005B8BCF2BC485C7525B3 /* MKJXSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 60804BE76D4F10B3A5D634B2 /* MKJXSupport */; };
-		C9369C3B1320D18D2F972C33 /* MKJXSupportExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A214E6EA19BC1E0E915E8A2 /* MKJXSupportExample.swift */; };
+		818005B8BCF2BC485C7525B3 /* MKSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 60804BE76D4F10B3A5D634B2 /* MKSupport */; };
+		C9369C3B1320D18D2F972C33 /* MKSupportExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A214E6EA19BC1E0E915E8A2 /* MKSupportExample.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		6A214E6EA19BC1E0E915E8A2 /* MKJXSupportExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MKJXSupportExample.swift; sourceTree = "<group>"; };
-		7270E08D2531B51528BFDED3 /* MKJXSupportExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKJXSupportExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A214E6EA19BC1E0E915E8A2 /* MKSupportExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MKSupportExample.swift; sourceTree = "<group>"; };
+		7270E08D2531B51528BFDED3 /* MKSupportExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKSupportExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CD8D134B518D2CB497ADA549 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
@@ -24,7 +24,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5E306C0B684EF0D7FE26203E /* Foundation.framework in Frameworks */,
-				818005B8BCF2BC485C7525B3 /* MKJXSupport in Frameworks */,
+				818005B8BCF2BC485C7525B3 /* MKSupport in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -42,7 +42,7 @@
 		7A997EE75C0166BC3530BE22 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				7270E08D2531B51528BFDED3 /* MKJXSupportExample.app */,
+				7270E08D2531B51528BFDED3 /* MKSupportExample.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -60,16 +60,16 @@
 			children = (
 				7A997EE75C0166BC3530BE22 /* Products */,
 				0F975BB5C39300A39EDABAEC /* Frameworks */,
-				6A214E6EA19BC1E0E915E8A2 /* MKJXSupportExample.swift */,
+				6A214E6EA19BC1E0E915E8A2 /* MKSupportExample.swift */,
 			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		86D29801EC17E54939342580 /* MKJXSupportExample */ = {
+		86D29801EC17E54939342580 /* MKSupportExample */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C56E318970868C85F1442264 /* Build configuration list for PBXNativeTarget "MKJXSupportExample" */;
+			buildConfigurationList = C56E318970868C85F1442264 /* Build configuration list for PBXNativeTarget "MKSupportExample" */;
 			buildPhases = (
 				EC3EF1872D6FF9355D39B88E /* Sources */,
 				6F2674FD75E6239F8883CE4A /* Frameworks */,
@@ -79,12 +79,12 @@
 			);
 			dependencies = (
 			);
-			name = MKJXSupportExample;
+			name = MKSupportExample;
 			packageProductDependencies = (
-				60804BE76D4F10B3A5D634B2 /* MKJXSupport */,
+				60804BE76D4F10B3A5D634B2 /* MKSupport */,
 			);
-			productName = MKJXSupportExample;
-			productReference = 7270E08D2531B51528BFDED3 /* MKJXSupportExample.app */;
+			productName = MKSupportExample;
+			productReference = 7270E08D2531B51528BFDED3 /* MKSupportExample.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -96,7 +96,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = D1BF278360953914C577B68B /* Build configuration list for PBXProject "MKJXSupportExample" */;
+			buildConfigurationList = D1BF278360953914C577B68B /* Build configuration list for PBXProject "MKSupportExample" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -114,7 +114,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				86D29801EC17E54939342580 /* MKJXSupportExample */,
+				86D29801EC17E54939342580 /* MKSupportExample */,
 			);
 		};
 /* End PBXProject section */
@@ -134,7 +134,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C9369C3B1320D18D2F972C33 /* MKJXSupportExample.swift in Sources */,
+				C9369C3B1320D18D2F972C33 /* MKSupportExample.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,7 +209,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.MKJXSupportExample";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.MKSupportExample";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -292,7 +292,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.MKJXSupportExample";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.MKSupportExample";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -302,7 +302,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C56E318970868C85F1442264 /* Build configuration list for PBXNativeTarget "MKJXSupportExample" */ = {
+		C56E318970868C85F1442264 /* Build configuration list for PBXNativeTarget "MKSupportExample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				B205DFA3AB05B71A3B837D76 /* Release */,
@@ -311,7 +311,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D1BF278360953914C577B68B /* Build configuration list for PBXProject "MKJXSupportExample" */ = {
+		D1BF278360953914C577B68B /* Build configuration list for PBXProject "MKSupportExample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C1D8CBCA70CF8FB4016FC72B /* Debug */,
@@ -330,9 +330,9 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		60804BE76D4F10B3A5D634B2 /* MKJXSupport */ = {
+		60804BE76D4F10B3A5D634B2 /* MKSupport */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = MKJXSupport;
+			productName = MKSupport;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

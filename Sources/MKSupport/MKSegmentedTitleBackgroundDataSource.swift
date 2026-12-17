@@ -1,5 +1,5 @@
 //
-//  MKJXSegmentedTitleBackgroundDataSource.swift
+//  MKSegmentedTitleBackgroundDataSource.swift
 //
 //
 //  Created by Fushanshui on 2023/9/6.
@@ -8,7 +8,7 @@
 import UIKit
 import JXSegmentedView
 
-public nonisolated class MKJXSegmentedTitleBackgroundDataSource: JXSegmentedTitleDataSource {
+public nonisolated class MKSegmentedTitleBackgroundDataSource: JXSegmentedTitleDataSource {
     public var backgroundNormalColors: [UIColor?]?
     public var backgroundSelectedColors: [UIColor?]?
 
@@ -23,13 +23,13 @@ public nonisolated class MKJXSegmentedTitleBackgroundDataSource: JXSegmentedTitl
     public var backgroundWidthIncrement: CGFloat = 20
 
     public override func preferredItemModelInstance() -> JXSegmentedBaseItemModel {
-        return MKJXSegmentedTitleBackgroundItemModel()
+        return MKSegmentedTitleBackgroundItemModel()
     }
 
     public override func preferredRefreshItemModel(_ itemModel: JXSegmentedBaseItemModel, at index: Int, selectedIndex: Int) {
         super.preferredRefreshItemModel(itemModel, at: index, selectedIndex: selectedIndex)
 
-        guard let itemModel = itemModel as? MKJXSegmentedTitleBackgroundItemModel else {
+        guard let itemModel = itemModel as? MKSegmentedTitleBackgroundItemModel else {
             return
         }
 
@@ -52,14 +52,14 @@ public nonisolated class MKJXSegmentedTitleBackgroundDataSource: JXSegmentedTitl
 
     public override func registerCellClass(in segmentedView: JXSegmentedView) {
         MainActor.assumeIsolated {
-            segmentedView.collectionView.register(MKJXSegmentedTitleBackgroundCell.self, forCellWithReuseIdentifier: "MKJXSegmentedTitleBackgroundCell")
+            segmentedView.collectionView.register(MKSegmentedTitleBackgroundCell.self, forCellWithReuseIdentifier: "MKSegmentedTitleBackgroundCell")
         }
     }
 
     public override func segmentedView(_ segmentedView: JXSegmentedView, cellForItemAt index: Int) -> JXSegmentedBaseCell {
         // 告诉编译器“我保证当前在主 Actor 上”，安全调用 UI 方法
         return MainActor.assumeIsolated {
-            let cell = segmentedView.dequeueReusableCell(withReuseIdentifier: "MKJXSegmentedTitleBackgroundCell", at: index)
+            let cell = segmentedView.dequeueReusableCell(withReuseIdentifier: "MKSegmentedTitleBackgroundCell", at: index)
             return cell
         }
     }

@@ -1,5 +1,5 @@
 //
-//  MKJXPagingViewListViewable.swift
+//  MKPagingViewListViewable.swift
 //
 //
 //  Created by Fushanshui on 2024/1/19.
@@ -87,18 +87,18 @@ extension UIViewController: @MainActor @retroactive JXSegmentedListContainerView
 /*
  note: 这里说明一下，为什么只对 JXSegmentedView 的 JXSegmentedListContainerViewDataSource 进行scrollViewClass(in)默认实现；
  是因为对 JXPagingView 的 JXPagingViewDelegate 进行 scrollViewClassInListContainerView(in) 默认实现会闪退。
- 注意观察两个协议的声明和方法的声明还是不一样的。所以在使用 JXPagingView 需要对 listContainerView 内部的 scrollView 进行手势处理，需要单独实现 scrollViewClassInListContainerView(in) 方法，返回 MKJXPagingListContainerScrollView 或者 MKJXPagingListContainerCollectionView。
+ 注意观察两个协议的声明和方法的声明还是不一样的。所以在使用 JXPagingView 需要对 listContainerView 内部的 scrollView 进行手势处理，需要单独实现 scrollViewClassInListContainerView(in) 方法，返回 MKPagingListContainerScrollView 或者 MKPagingListContainerCollectionView。
  */
 extension UIViewController {
     /// 默认实现 JXSegmentedListContainerViewDataSource 的 scrollViewClass(in:) 方法；
-    /// 根据 listContainerView.type 使用不同的 MKJXSegmentedListContainerScrollView 或者 MKJXSegmentedListContainerCollectionView 手势处理；
+    /// 根据 listContainerView.type 使用不同的 MKSegmentedListContainerScrollView 或者 MKSegmentedListContainerCollectionView 手势处理；
     /// 主要为了 iOS26 的 navigationController?.interactiveContentPopGestureRecognizer（全屏手势）处理手势。
     @objc public func scrollViewClass(in listContainerView: JXSegmentedListContainerView) -> AnyClass {
         switch listContainerView.type {
         case .scrollView:
-            return MKJXSegmentedListContainerScrollView.self
+            return MKSegmentedListContainerScrollView.self
         case .collectionView:
-            return MKJXSegmentedListContainerCollectionView.self
+            return MKSegmentedListContainerCollectionView.self
         }
     }
 }

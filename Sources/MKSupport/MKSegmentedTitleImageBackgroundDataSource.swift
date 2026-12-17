@@ -1,5 +1,5 @@
 //
-//  MKJXSegmentedTitleImageBackgroundDataSource.swift
+//  MKSegmentedTitleImageBackgroundDataSource.swift
 //
 //
 //  Created by Fushanshui on 2023/9/6.
@@ -8,7 +8,7 @@
 import UIKit
 import JXSegmentedView
 
-public nonisolated class MKJXSegmentedTitleImageBackgroundDataSource: JXSegmentedTitleImageDataSource {
+public nonisolated class MKSegmentedTitleImageBackgroundDataSource: JXSegmentedTitleImageDataSource {
     public var backgroundNormalColors: [UIColor?]?
     public var backgroundSelectedColors: [UIColor?]?
     public var backgroundCornerRadius: CGFloat = 0
@@ -16,13 +16,13 @@ public nonisolated class MKJXSegmentedTitleImageBackgroundDataSource: JXSegmente
     public var backgroundWidthIncrement: CGFloat = 20
 
     public override func preferredItemModelInstance() -> JXSegmentedBaseItemModel {
-        return MKJXSegmentedTitleImageBackgroundItemModel()
+        return MKSegmentedTitleImageBackgroundItemModel()
     }
 
     public override func preferredRefreshItemModel(_ itemModel: JXSegmentedBaseItemModel, at index: Int, selectedIndex: Int) {
         super.preferredRefreshItemModel(itemModel, at: index, selectedIndex: selectedIndex)
 
-        guard let itemModel = itemModel as? MKJXSegmentedTitleImageBackgroundItemModel else {
+        guard let itemModel = itemModel as? MKSegmentedTitleImageBackgroundItemModel else {
             return
         }
 
@@ -36,14 +36,14 @@ public nonisolated class MKJXSegmentedTitleImageBackgroundDataSource: JXSegmente
     // MARK: - JXSegmentedViewDataSource
     public override func registerCellClass(in segmentedView: JXSegmentedView) {
         MainActor.assumeIsolated {
-            segmentedView.collectionView.register(MKJXSegmentedTitleImageBackgroundCell.self, forCellWithReuseIdentifier: "MKJXSegmentedTitleImageBackgroundCell")
+            segmentedView.collectionView.register(MKSegmentedTitleImageBackgroundCell.self, forCellWithReuseIdentifier: "MKSegmentedTitleImageBackgroundCell")
         }
     }
 
     public override func segmentedView(_ segmentedView: JXSegmentedView, cellForItemAt index: Int) -> JXSegmentedBaseCell {
         // 告诉编译器“我保证当前在主 Actor 上”，安全调用 UI 方法
         return MainActor.assumeIsolated {
-            let cell = segmentedView.dequeueReusableCell(withReuseIdentifier: "MKJXSegmentedTitleImageBackgroundCell", at: index)
+            let cell = segmentedView.dequeueReusableCell(withReuseIdentifier: "MKSegmentedTitleImageBackgroundCell", at: index)
             return cell
         }
 

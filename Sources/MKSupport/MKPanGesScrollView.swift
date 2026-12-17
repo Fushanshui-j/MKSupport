@@ -1,5 +1,5 @@
 //
-//  MKJXPanGesScrollView.swift
+//  MKPanGesScrollView.swift
 //
 //
 //  Created by Fushanshui on 2025/10/17.
@@ -10,7 +10,7 @@ import JXPagingView
 import JXSegmentedView
 
 // MARK: - 提供给 JXSegmentedView 使用的滚动视图，处理手势返回问题
-public class MKJXSegmentedListContainerScrollView: UIScrollView {
+public class MKSegmentedListContainerScrollView: UIScrollView {
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if gestureRecognizer === panGestureRecognizer {
             guard let panGesture = gestureRecognizer as? UIPanGestureRecognizer,
@@ -42,7 +42,7 @@ public class MKJXSegmentedListContainerScrollView: UIScrollView {
     }
 }
 
-public class MKJXSegmentedListContainerCollectionView: UICollectionView {
+public class MKSegmentedListContainerCollectionView: UICollectionView {
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if gestureRecognizer === panGestureRecognizer {
             guard let panGesture = gestureRecognizer as? UIPanGestureRecognizer,
@@ -75,7 +75,7 @@ public class MKJXSegmentedListContainerCollectionView: UICollectionView {
 }
 
 // MARK: - 提供给 JXPagingView 使用的滚动视图，处理手势返回问题
-public class MKJXPagingListContainerScrollView: UIScrollView {
+public class MKPagingListContainerScrollView: UIScrollView {
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if gestureRecognizer === panGestureRecognizer {
 
@@ -119,7 +119,7 @@ public class MKJXPagingListContainerScrollView: UIScrollView {
     }
 }
 
-public class MKJXPagingListContainerCollectionView: UICollectionView {
+public class MKPagingListContainerCollectionView: UICollectionView {
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if gestureRecognizer === panGestureRecognizer {
 

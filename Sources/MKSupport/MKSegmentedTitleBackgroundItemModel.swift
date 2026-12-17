@@ -1,5 +1,5 @@
 //
-//  MKJXSegmentedTitleBackgroundItemModel.swift
+//  MKSegmentedTitleBackgroundItemModel.swift
 //
 //
 //  Created by Fushanshui on 2023/9/6.
@@ -8,7 +8,7 @@
 import UIKit
 import JXSegmentedView
 
-public nonisolated class MKJXSegmentedTitleBackgroundItemModel: JXSegmentedTitleItemModel {
+public nonisolated class MKSegmentedTitleBackgroundItemModel: JXSegmentedTitleItemModel {
     public var backgroundNormalColor: UIColor?
     public var backgroundSelectedColor: UIColor?
 
