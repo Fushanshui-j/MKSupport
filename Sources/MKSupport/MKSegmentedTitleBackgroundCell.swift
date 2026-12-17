@@ -10,6 +10,14 @@ import JXSegmentedView
 
 public class MKSegmentedTitleBackgroundCell: JXSegmentedTitleCell {
     private let backgroundColorView = UIView()
+    private var borderColor: UIColor?
+
+    public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
+            backgroundColorView.layer.borderColor = borderColor?.resolvedColor(with: traitCollection).cgColor
+        }
+    }
 
     public override func commonInit() {
         super.commonInit()
@@ -44,7 +52,8 @@ public class MKSegmentedTitleBackgroundCell: JXSegmentedTitleCell {
         if myItemModel.isSelected && myItemModel.backgroundBorderSelectedColor != nil {
             backgroundBorderColor = myItemModel.backgroundBorderSelectedColor
         }
-        backgroundColorView.layer.borderColor = backgroundBorderColor?.cgColor
+        borderColor = backgroundBorderColor
+        backgroundColorView.layer.borderColor = borderColor?.resolvedColor(with: traitCollection).cgColor
 
         var backgroundBorderWidth = myItemModel.backgroundBorderNormalWidth
         if myItemModel.isSelected && myItemModel.backgroundBorderSelectedWidth != nil {
