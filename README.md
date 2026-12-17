@@ -15,11 +15,11 @@ UIKit 示例提供吸顶分页和图文分段，每种都能选择 UIScrollView 
 
 ### Swift Package Manager
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKSupport.git`，选择分支 `main`，将 `MKSupport` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKSupport.git`，选择分支 `master`，将 `MKSupport` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
 // Package.dependencies
-.package(url: "https://github.com/Fushanshui-j/MKSupport.git", branch: "main")
+.package(url: "https://github.com/Fushanshui-j/MKSupport.git", branch: "master")
 
 // target.dependencies
 .product(name: "MKSupport", package: "MKSupport")
@@ -28,7 +28,7 @@ UIKit 示例提供吸顶分页和图文分段，每种都能选择 UIScrollView 
 ### CocoaPods
 
 ```ruby
-pod 'MKSupport', :git => 'https://github.com/Fushanshui-j/MKSupport.git', :branch => 'main'
+pod 'MKSupport', :git => 'https://github.com/Fushanshui-j/MKSupport.git', :branch => 'master'
 ```
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
