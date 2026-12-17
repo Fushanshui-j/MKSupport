@@ -4,7 +4,7 @@
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [MKSupportExample.xcodeproj](Example/MKSupportExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/MKSupportExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [MKSupportExample.xcodeproj](Example/MKSupportExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKSupportExample.swift) 中查看完整实现。
 
 UIKit 示例提供吸顶分页和图文分段，每种都能选择 UIScrollView 或 UICollectionView。下图为同一列表上滑前后。紫色头部收起，分段标题固定在导航栏下方，子列表继续滚动。
 
