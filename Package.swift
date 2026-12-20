@@ -13,6 +13,6 @@ let package = Package(
         .target(name: "MKSupport", dependencies: [
             .product(name: "JXPagingView", package: "JXPagingView"),
             .product(name: "JXSegmentedView", package: "JXSegmentedView")
-        ])
+        ], path: "MKSupport/Classes")
     ]
 )
