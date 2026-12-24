@@ -11,6 +11,7 @@ import JXSegmentedView
 public nonisolated class MKSegmentedTitleImageBackgroundItemModel: JXSegmentedTitleImageItemModel {
     public var backgroundNormalColor: UIColor?
     public var backgroundSelectedColor: UIColor?
+    var backgroundCurrentColor: UIColor?
     public var backgroundCornerRadius: CGFloat = 0
     public var backgroundHeight: CGFloat = 0
     public var backgroundWidthIncrement: CGFloat = 20

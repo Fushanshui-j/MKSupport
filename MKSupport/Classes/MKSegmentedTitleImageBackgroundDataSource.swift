@@ -9,6 +9,7 @@ import UIKit
 import JXSegmentedView
 
 public nonisolated class MKSegmentedTitleImageBackgroundDataSource: JXSegmentedTitleImageDataSource {
+    public var isBackgroundTransitionEnabled = false
     public var backgroundNormalColors: [UIColor?]?
     public var backgroundSelectedColors: [UIColor?]?
     public var backgroundCornerRadius: CGFloat = 0
@@ -31,6 +32,51 @@ public nonisolated class MKSegmentedTitleImageBackgroundDataSource: JXSegmentedT
         itemModel.backgroundCornerRadius = backgroundCornerRadius
         itemModel.backgroundHeight = backgroundHeight
         itemModel.backgroundWidthIncrement = backgroundWidthIncrement
+
+        let selected = index == selectedIndex
+        itemModel.backgroundCurrentColor = selected
+            ? (itemModel.backgroundSelectedColor ?? itemModel.backgroundNormalColor)
+            : itemModel.backgroundNormalColor
+    }
+
+    public override func refreshItemModel(
+        _ segmentedView: JXSegmentedView,
+        leftItemModel: JXSegmentedBaseItemModel,
+        rightItemModel: JXSegmentedBaseItemModel,
+        percent: CGFloat
+    ) {
+        super.refreshItemModel(segmentedView, leftItemModel: leftItemModel, rightItemModel: rightItemModel, percent: percent)
+
+        guard isBackgroundTransitionEnabled, isItemTransitionEnabled,
+              let leftModel = leftItemModel as? MKSegmentedTitleImageBackgroundItemModel,
+              let rightModel = rightItemModel as? MKSegmentedTitleImageBackgroundItemModel else {
+            return
+        }
+
+        leftModel.backgroundCurrentColor = interpolate(leftModel.backgroundSelectedColor, leftModel.backgroundNormalColor, percent)
+        rightModel.backgroundCurrentColor = interpolate(rightModel.backgroundNormalColor, rightModel.backgroundSelectedColor, percent)
+    }
+
+    public override func refreshItemModel(
+        _ segmentedView: JXSegmentedView,
+        currentSelectedItemModel: JXSegmentedBaseItemModel,
+        willSelectedItemModel: JXSegmentedBaseItemModel,
+        selectedType: JXSegmentedViewItemSelectedType
+    ) {
+        super.refreshItemModel(segmentedView, currentSelectedItemModel: currentSelectedItemModel, willSelectedItemModel: willSelectedItemModel, selectedType: selectedType)
+
+        guard let currentModel = currentSelectedItemModel as? MKSegmentedTitleImageBackgroundItemModel,
+              let willModel = willSelectedItemModel as? MKSegmentedTitleImageBackgroundItemModel else {
+            return
+        }
+
+        currentModel.backgroundCurrentColor = currentModel.backgroundNormalColor
+        willModel.backgroundCurrentColor = willModel.backgroundSelectedColor ?? willModel.backgroundNormalColor
+    }
+
+    private func interpolate(_ from: UIColor?, _ to: UIColor?, _ percent: CGFloat) -> UIColor? {
+        guard from != nil || to != nil else { return nil }
+        return JXSegmentedViewTool.interpolateThemeColor(from: from ?? .clear, to: to ?? .clear, percent: percent)
     }
 
     // MARK: - JXSegmentedViewDataSource

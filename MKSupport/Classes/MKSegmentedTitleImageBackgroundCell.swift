@@ -34,11 +34,7 @@ public class MKSegmentedTitleImageBackgroundCell: JXSegmentedTitleImageCell {
             return
         }
 
-        var backgroundNormalColor = myItemModel.backgroundNormalColor
-        if myItemModel.isSelected && myItemModel.backgroundSelectedColor != nil {
-            backgroundNormalColor = myItemModel.backgroundSelectedColor
-        }
-        backgroundColorView.backgroundColor = backgroundNormalColor
+        backgroundColorView.backgroundColor = myItemModel.backgroundCurrentColor
         backgroundColorView.layer.cornerRadius = myItemModel.backgroundCornerRadius
         backgroundColorView.layer.masksToBounds = true
         backgroundColorView.frame = CGRect(x: -myItemModel.backgroundWidthIncrement, y: (contentView.bounds.height - myItemModel.backgroundHeight) / 2, width: contentView.bounds.width + myItemModel.backgroundWidthIncrement * 2, height: myItemModel.backgroundHeight)

@@ -42,24 +42,11 @@ public class MKSegmentedTitleBackgroundCell: JXSegmentedTitleCell {
             return
         }
 
-        var backgroundColor = myItemModel.backgroundNormalColor
-        if myItemModel.isSelected && myItemModel.backgroundSelectedColor != nil {
-            backgroundColor = myItemModel.backgroundSelectedColor
-        }
-        backgroundColorView.backgroundColor = backgroundColor
+        backgroundColorView.backgroundColor = myItemModel.backgroundCurrentColor
 
-        var backgroundBorderColor = myItemModel.backgroundBorderNormalColor
-        if myItemModel.isSelected && myItemModel.backgroundBorderSelectedColor != nil {
-            backgroundBorderColor = myItemModel.backgroundBorderSelectedColor
-        }
-        borderColor = backgroundBorderColor
+        borderColor = myItemModel.backgroundBorderCurrentColor
         backgroundColorView.layer.borderColor = borderColor?.resolvedColor(with: traitCollection).cgColor
-
-        var backgroundBorderWidth = myItemModel.backgroundBorderNormalWidth
-        if myItemModel.isSelected && myItemModel.backgroundBorderSelectedWidth != nil {
-            backgroundBorderWidth = myItemModel.backgroundBorderSelectedWidth
-        }
-        backgroundColorView.layer.borderWidth = backgroundBorderWidth ?? 0
+        backgroundColorView.layer.borderWidth = myItemModel.backgroundBorderCurrentWidth ?? 0
 
         backgroundColorView.layer.cornerRadius = myItemModel.backgroundCornerRadius
         backgroundColorView.layer.masksToBounds = true
