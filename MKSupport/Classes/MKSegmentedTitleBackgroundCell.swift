@@ -10,12 +10,12 @@ import JXSegmentedView
 
 public class MKSegmentedTitleBackgroundCell: JXSegmentedTitleCell {
     private let backgroundColorView = UIView()
-    private var borderColor: UIColor?
+    private var borderColor: UIColor = .clear
 
     public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
         if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-            backgroundColorView.layer.borderColor = borderColor?.resolvedColor(with: traitCollection).cgColor
+            backgroundColorView.layer.borderColor = borderColor.resolvedColor(with: traitCollection).cgColor
         }
     }
 
@@ -45,7 +45,7 @@ public class MKSegmentedTitleBackgroundCell: JXSegmentedTitleCell {
         backgroundColorView.backgroundColor = myItemModel.backgroundCurrentColor
 
         borderColor = myItemModel.backgroundBorderCurrentColor
-        backgroundColorView.layer.borderColor = borderColor?.resolvedColor(with: traitCollection).cgColor
+        backgroundColorView.layer.borderColor = borderColor.resolvedColor(with: traitCollection).cgColor
         backgroundColorView.layer.borderWidth = myItemModel.backgroundBorderCurrentWidth ?? 0
 
         backgroundColorView.layer.cornerRadius = myItemModel.backgroundCornerRadius

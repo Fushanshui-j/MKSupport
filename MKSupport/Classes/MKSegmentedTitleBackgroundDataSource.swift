@@ -11,14 +11,14 @@ import JXSegmentedView
 public nonisolated class MKSegmentedTitleBackgroundDataSource: JXSegmentedTitleDataSource {
     public var isBackgroundTransitionEnabled = false
     
-    public var backgroundNormalColors: [UIColor?]?
-    public var backgroundSelectedColors: [UIColor?]?
+    public var backgroundNormalColor: UIColor = .clear
+    public var backgroundSelectedColor: UIColor = .clear
 
-    public var backgroundBorderNormalColors: [UIColor?]?
-    public var backgroundBorderSelectedColors: [UIColor?]?
+    public var backgroundBorderNormalColor: UIColor = .clear
+    public var backgroundBorderSelectedColor: UIColor = .clear
 
-    public var backgroundBorderNormalWidths: [CGFloat?]?
-    public var backgroundBorderSelectedWidths: [CGFloat?]?
+    public var backgroundBorderNormalWidth: CGFloat = 0
+    public var backgroundBorderSelectedWidth: CGFloat = 0
 
     public var backgroundCornerRadius: CGFloat = 0
     public var backgroundHeight: CGFloat = 26
@@ -35,26 +35,22 @@ public nonisolated class MKSegmentedTitleBackgroundDataSource: JXSegmentedTitleD
             return
         }
 
-        itemModel.backgroundNormalColor = backgroundNormalColors.flatMap { $0.indices.contains(index) ? $0[index] : nil }
-        itemModel.backgroundSelectedColor = backgroundSelectedColors.flatMap { $0.indices.contains(index) ? $0[index] : nil }
+        itemModel.backgroundNormalColor = backgroundNormalColor
+        itemModel.backgroundSelectedColor = backgroundSelectedColor
 
-        itemModel.backgroundBorderNormalColor = backgroundBorderNormalColors.flatMap { $0.indices.contains(index) ? $0[index] : nil }
-        itemModel.backgroundBorderSelectedColor = backgroundBorderSelectedColors.flatMap { $0.indices.contains(index) ? $0[index] : nil }
+        itemModel.backgroundBorderNormalColor = backgroundBorderNormalColor
+        itemModel.backgroundBorderSelectedColor = backgroundBorderSelectedColor
 
-        itemModel.backgroundBorderNormalWidth = backgroundBorderNormalWidths.flatMap { $0.indices.contains(index) ? $0[index] : nil }
-        itemModel.backgroundBorderSelectedWidth = backgroundBorderSelectedWidths.flatMap { $0.indices.contains(index) ? $0[index] : nil }
+        itemModel.backgroundBorderNormalWidth = backgroundBorderNormalWidth
+        itemModel.backgroundBorderSelectedWidth = backgroundBorderSelectedWidth
 
         itemModel.backgroundCornerRadius = backgroundCornerRadius
         itemModel.backgroundHeight = backgroundHeight
         itemModel.backgroundWidthIncrement = backgroundWidthIncrement
 
         let selected = index == selectedIndex
-        itemModel.backgroundCurrentColor = selected
-            ? (itemModel.backgroundSelectedColor ?? itemModel.backgroundNormalColor)
-            : itemModel.backgroundNormalColor
-        itemModel.backgroundBorderCurrentColor = selected
-            ? (itemModel.backgroundBorderSelectedColor ?? itemModel.backgroundBorderNormalColor)
-            : itemModel.backgroundBorderNormalColor
+        itemModel.backgroundCurrentColor = selected ? itemModel.backgroundSelectedColor : itemModel.backgroundNormalColor
+        itemModel.backgroundBorderCurrentColor = selected ? itemModel.backgroundBorderSelectedColor : itemModel.backgroundBorderNormalColor
         itemModel.backgroundBorderCurrentWidth = selected
             ? (itemModel.backgroundBorderSelectedWidth ?? itemModel.backgroundBorderNormalWidth)
             : itemModel.backgroundBorderNormalWidth
@@ -98,16 +94,15 @@ public nonisolated class MKSegmentedTitleBackgroundDataSource: JXSegmentedTitleD
         }
 
         currentModel.backgroundCurrentColor = currentModel.backgroundNormalColor
-        willModel.backgroundCurrentColor = willModel.backgroundSelectedColor ?? willModel.backgroundNormalColor
+        willModel.backgroundCurrentColor = willModel.backgroundSelectedColor
         currentModel.backgroundBorderCurrentColor = currentModel.backgroundBorderNormalColor
-        willModel.backgroundBorderCurrentColor = willModel.backgroundBorderSelectedColor ?? willModel.backgroundBorderNormalColor
+        willModel.backgroundBorderCurrentColor = willModel.backgroundBorderSelectedColor
         currentModel.backgroundBorderCurrentWidth = currentModel.backgroundBorderNormalWidth
         willModel.backgroundBorderCurrentWidth = willModel.backgroundBorderSelectedWidth ?? willModel.backgroundBorderNormalWidth
     }
 
-    private func interpolate(_ from: UIColor?, _ to: UIColor?, _ percent: CGFloat) -> UIColor? {
-        guard from != nil || to != nil else { return nil }
-        return JXSegmentedViewTool.interpolateThemeColor(from: from ?? .clear, to: to ?? .clear, percent: percent)
+    private func interpolate(_ from: UIColor, _ to: UIColor, _ percent: CGFloat) -> UIColor {
+        JXSegmentedViewTool.interpolateThemeColor(from: from, to: to, percent: percent)
     }
 
     private func interpolate(_ from: CGFloat?, _ to: CGFloat?, _ percent: CGFloat) -> CGFloat? {

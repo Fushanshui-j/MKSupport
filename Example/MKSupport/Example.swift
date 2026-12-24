@@ -123,10 +123,10 @@ final class MKPagingController: UIViewController, @MainActor JXPagingViewDelegat
         source.backgroundCornerRadius = 16
         source.backgroundHeight = 32
         source.backgroundWidthIncrement = 18
-        source.backgroundSelectedColors = Array(repeating: .systemIndigo, count: titles.count)
-        source.backgroundBorderNormalColors = Array(repeating: .systemGray4, count: titles.count)
-        source.backgroundBorderNormalWidths = Array(repeating: 1, count: titles.count)
-        source.backgroundBorderSelectedWidths = Array(repeating: 0, count: titles.count)
+        source.backgroundSelectedColor = .systemIndigo
+        source.backgroundBorderNormalColor = .systemGray4
+        source.backgroundBorderNormalWidth = 1
+        source.backgroundBorderSelectedWidth = 0
         source.titleSelectedColor = .white
         source.titleNormalColor = .label
         segmented.backgroundColor = .systemBackground
@@ -190,7 +190,7 @@ final class MKSegmentController: UIViewController, @MainActor JXSegmentedListCon
         source.backgroundHeight = 36
         source.backgroundCornerRadius = 18
         source.backgroundWidthIncrement = 12
-        source.backgroundSelectedColors = Array(repeating: .systemIndigo.withAlphaComponent(0.15), count: titles.count)
+        source.backgroundSelectedColor = .systemIndigo.withAlphaComponent(0.15)
         source.titleNormalColor = .secondaryLabel
         source.titleSelectedColor = .systemIndigo
         segmented.dataSource = source

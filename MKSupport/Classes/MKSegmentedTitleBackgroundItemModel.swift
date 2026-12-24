@@ -9,13 +9,13 @@ import UIKit
 import JXSegmentedView
 
 public nonisolated class MKSegmentedTitleBackgroundItemModel: JXSegmentedTitleItemModel {
-    public var backgroundNormalColor: UIColor?
-    public var backgroundSelectedColor: UIColor?
-    var backgroundCurrentColor: UIColor?
+    public var backgroundNormalColor: UIColor = .clear
+    public var backgroundSelectedColor: UIColor = .clear
+    var backgroundCurrentColor: UIColor = .clear
 
-    public var backgroundBorderNormalColor: UIColor?
-    public var backgroundBorderSelectedColor: UIColor?
-    var backgroundBorderCurrentColor: UIColor?
+    public var backgroundBorderNormalColor: UIColor = .clear
+    public var backgroundBorderSelectedColor: UIColor = .clear
+    var backgroundBorderCurrentColor: UIColor = .clear
 
     public var backgroundBorderNormalWidth: CGFloat?
     public var backgroundBorderSelectedWidth: CGFloat?
