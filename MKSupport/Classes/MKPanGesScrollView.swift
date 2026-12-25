@@ -9,6 +9,11 @@ import UIKit
 import JXPagingView
 import JXSegmentedView
 
+/// 开启后，末页继续向左拖动时让外层分页接管。首页右滑和屏幕边缘返回保持原策略。
+@MainActor public protocol MKPagingGestureConfigurable: AnyObject {
+    var isCategoryNestPagingEnabled: Bool { get set }
+}
+
 private extension UIScrollView {
     /// 只让出水平拖动。按实际 inset 和一个物理像素的容差判断边界，兼容回弹。
     func mkShouldYieldPan(_ gesture: UIGestureRecognizer, atTrailingEdge: Bool) -> Bool {
@@ -29,30 +34,38 @@ private extension UIScrollView {
     }
 }
 
-public class MKSegmentedListContainerScrollView: UIScrollView {
+public class MKSegmentedListContainerScrollView: UIScrollView, MKPagingGestureConfigurable {
+    public var isCategoryNestPagingEnabled = false
+
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: false) { return false }
+        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: isCategoryNestPagingEnabled) { return false }
         return super.gestureRecognizerShouldBegin(gestureRecognizer)
     }
 }
 
-public class MKSegmentedListContainerCollectionView: UICollectionView {
+public class MKSegmentedListContainerCollectionView: UICollectionView, MKPagingGestureConfigurable {
+    public var isCategoryNestPagingEnabled = false
+
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: false) { return false }
+        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: isCategoryNestPagingEnabled) { return false }
         return super.gestureRecognizerShouldBegin(gestureRecognizer)
     }
 }
 
-public class MKPagingListContainerScrollView: UIScrollView {
+public class MKPagingListContainerScrollView: UIScrollView, MKPagingGestureConfigurable {
+    public var isCategoryNestPagingEnabled = true
+
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: true) { return false }
+        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: isCategoryNestPagingEnabled) { return false }
         return super.gestureRecognizerShouldBegin(gestureRecognizer)
     }
 }
 
-public class MKPagingListContainerCollectionView: UICollectionView {
+public class MKPagingListContainerCollectionView: UICollectionView, MKPagingGestureConfigurable {
+    public var isCategoryNestPagingEnabled = true
+
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: true) { return false }
+        if mkShouldYieldPan(gestureRecognizer, atTrailingEdge: isCategoryNestPagingEnabled) { return false }
         return super.gestureRecognizerShouldBegin(gestureRecognizer)
     }
 }

@@ -78,7 +78,7 @@ extension JXPagingListContainerView: @MainActor @retroactive JXSegmentedViewList
  */
 extension UIViewController: @MainActor @retroactive JXSegmentedListContainerViewListDelegate {
     // JXSegmentedListContainerViewListDelegate 获取 view 的方法
-    public func listView() -> UIView {
+    open func listView() -> UIView {
         self.view
     }
 }
@@ -93,7 +93,7 @@ extension UIViewController {
     /// 默认实现 JXSegmentedListContainerViewDataSource 的 scrollViewClass(in:) 方法；
     /// 根据 listContainerView.type 使用不同的 MKSegmentedListContainerScrollView 或者 MKSegmentedListContainerCollectionView 手势处理；
     /// 主要为了 iOS26 的 navigationController?.interactiveContentPopGestureRecognizer（全屏手势）处理手势。
-    @objc public func scrollViewClass(in listContainerView: JXSegmentedListContainerView) -> AnyClass {
+    @objc open func scrollViewClass(in listContainerView: JXSegmentedListContainerView) -> AnyClass {
         switch listContainerView.type {
         case .scrollView:
             return MKSegmentedListContainerScrollView.self
